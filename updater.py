@@ -205,6 +205,7 @@ def compute_db(path, meta):
                 SELECT s.sid AS sid,
                        count(DISTINCT k.crunid) AS users,
                        count(DISTINCT CASE WHEN NOT s.assist THEN k.crunid END) AS own_users,
+                       count(DISTINCT CASE WHEN s.assist THEN k.crunid END) AS assist_users,
                        sum(CASE WHEN s.build IN ('one','two','three','four','five') THEN 1 ELSE 0 END) AS g0,
                        sum(CASE WHEN s.build='UE30' THEN 1 ELSE 0 END) AS s1,
                        sum(CASE WHEN s.build='UE40' THEN 1 ELSE 0 END) AS s2,
@@ -214,8 +215,10 @@ def compute_db(path, meta):
                 WHERE k.rank BETWEEN {lo} AND {hi}
                 GROUP BY 1
             """).fetchall()
-            for sid, users, own_users, g0, s1, s2, s3, s4 in rows:
-                users = int(users or 0)
+            for sid, users, own_users, assist_users, g0, s1, s2, s3, s4 in rows:
+                own = int(own_users or 0)
+                assist = int(assist_users or 0)
+                users = own + assist           # 自出 + 借取 各算一次，可能超过分母
                 if users == 0:
                     continue
                 tot = (g0 or 0) + (s1 or 0) + (s2 or 0) + (s3 or 0) + (s4 or 0)
@@ -223,9 +226,11 @@ def compute_db(path, meta):
                     continue
                 per_sid.setdefault(int(sid), {})[label] = {
                     'b': label,
-                    'u': _round(100.0 * users / denom, 2),
-                    'o': _round(100.0 * int(own_users or 0) / users, 1),
+                    'u': _round(100.0 * users / denom, 2),      # (自出 + 借取) / 玩家数
+                    'o': _round(100.0 * own / denom, 1),        # 自出 / 玩家数
                     'n': users,
+                    'no': own,
+                    'ns': assist,
                     'd': denom,
                     's': [_round(100.0 * (g0 or 0) / tot, 1), _round(100.0 * (s1 or 0) / tot, 1),
                           _round(100.0 * (s2 or 0) / tot, 1), _round(100.0 * (s3 or 0) / tot, 1),

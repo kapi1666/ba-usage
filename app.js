@@ -273,6 +273,7 @@
     const stu = state.studentIndex.get(Number(sid)) || { name: '#' + sid, id: sid };
     const raid = state.data.raids[entry.k];
     const b20 = entry.br.find((x) => x.b === '1-20000名');
+    const maxU = Math.max(100, ...entry.br.map((b) => b.u));
     const chips = [
       `<span class="chip">${raid.type === 'GA' ? '大决战' : '总力战'} ${escapeHtml(raid.season)}</span>`,
       raid.armor ? `<span class="chip">${escapeHtml(armorCN(raid.armor))}</span>` : '',
@@ -286,6 +287,10 @@
       const zero = !b.n;
       const bar = zero ? '' : b.s.map((v, j) => (v > 0 ? `<i class="p${j}" style="width:${v}%" title="${STAR_NAMES[j]} ${v}%"></i>` : '')).join('');
       const legend = STAR_NAMES.map((n, j) => `<div><em>${n}</em><span>${zero ? '—' : (b.s[j] ? b.s[j].toFixed(1) + '%' : '0%')}</span></div>`).join('');
+      const foot = zero ? '该分段没有出场记录'
+        : (b.no != null
+          ? `自出 ${b.no.toLocaleString()} · 借取 ${b.ns.toLocaleString()} / ${b.d.toLocaleString()} 名玩家`
+          : `使用玩家 ${b.n.toLocaleString()} / ${b.d.toLocaleString()}`);
       cards += `<article class="card a${i}">
         <div class="card-head">
           <span class="br-name">${BR_LABEL[b.b] || b.b}</span>
@@ -293,12 +298,12 @@
         </div>
         <div class="kpis">
           <div class="kpi"><b>${zero ? '—' : pct(b.u)}</b><small>总使用率</small></div>
-          <div class="kpi"><b>${zero ? '—' : pct(b.o, 1)}</b><small>自出占比</small></div>
+          <div class="kpi"><b>${zero ? '—' : pct(b.o, 1)}</b><small>自出率</small></div>
         </div>
         <div class="star-title"><span>开专情况</span><span>${zero ? '无样本' : '合计 100%'}</span></div>
         <div class="bar">${bar || '<i style="width:100%;background:#eef2f7"></i>'}</div>
         <div class="legend">${legend}</div>
-        <div class="card-foot"><span>${zero ? '该分段没有出场记录' : `使用玩家 ${b.n.toLocaleString()} / ${b.d.toLocaleString()}`}</span></div>
+        <div class="card-foot"><span>${foot}</span></div>
       </article>`;
     });
 
@@ -331,14 +336,15 @@
         <div class="compare-head">分段出场率对比（同一场次内）</div>
         ${entry.br.map((b, i) => `<div class="crow">
           <span class="cl">${BR_LABEL[b.b] || b.b}</span>
-          <div class="ct"><i class="g${i}" style="width:${Math.max(0, Math.min(100, b.u))}%"></i></div>
+          <div class="ct"><i class="g${i}" style="width:${Math.max(0, Math.min(100, b.u / maxU * 100))}%"></i></div>
           <span class="cv">${b.n ? b.u.toFixed(2) + '%' : '—'}</span>
         </div>`).join('')}
       </div>
       <div class="detail-note">
-        出场率 = 该分段内使用该学生的玩家数 ÷ 该分段玩家总数（1-20000 名即 20000 名玩家为分母）。自出占比 = 使用该学生的玩家里自己持有上场的比例，其余为借好友助战。
+        总使用率 =（自出人次 + 借取人次）÷ 该分段玩家总数；同一名玩家既自出过、又借过这名学生会被算两次，所以可以超过 100%。
+        自出率 = 自出人次 ÷ 该分段玩家总数；两者相减就是借取率。
         未开专 = 3★ / 4★ / 5★ 未解锁专武；S1~S4 = 5★ 且专武等级 1~4。
-        大决战的排名按「该护甲的分数」单独排序（重装甲/轻装甲/特殊装甲各自一套榜），总力战按该期排名。
+        大决战三个护甲彼此完全独立，各自一套榜、各自一套数据，互不影响；总力战按该期排名。
         阵容取该分段榜上最高名次玩家的实际队伍。数据：Plana Stats。
       </div>
     </div>`;
