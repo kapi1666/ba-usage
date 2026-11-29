@@ -1,0 +1,302 @@
+﻿# Yuzu Trends - Students
+# format: v1
+# docs: https://yuzutrends.app/developers
+# source: SchaleDB (https://schaledb.com)
+# lang: en
+# count: 283
+# Lines starting with "#" are comments; the first other line is the TSV column header.
+# Columns:
+#   Id: Student id (SchaleDB id)
+#   Name: Localized name
+#   School: School code (e.g. Millennium)
+#   StarGrade: Initial star grade (1-3)
+#   SquadType: Main (Striker) | Support (Special)
+#   TacticRole: DamageDealer | Tanker | Healer | Supporter | Vehicle
+#   BulletType: Explosion | Pierce | Mystic | Sonic | Chemical
+#   ArmorType: LightArmor | HeavyArmor | Unarmed | ElasticArmor | CompositeArmor
+#   Recruit: JP recruitment type: Permanent | Limited | Event (welfare/event reward) | Fes | Archive
+#   Detail: Detail feed path
+Id	Name	School	StarGrade	SquadType	TacticRole	BulletType	ArmorType	Recruit	Detail
+10000	Aru	Gehenna	3	Main	DamageDealer	Explosion	LightArmor	Archive	/txt/en/students/10000.txt
+10001	Eimi	Millennium	3	Main	Tanker	Explosion	LightArmor	Archive	/txt/en/students/10001.txt
+10002	Haruna	Gehenna	3	Main	DamageDealer	Mystic	HeavyArmor	Archive	/txt/en/students/10002.txt
+10003	Hifumi	Trinity	3	Main	Supporter	Pierce	LightArmor	Archive	/txt/en/students/10003.txt
+10004	Hina	Gehenna	3	Main	DamageDealer	Explosion	HeavyArmor	Archive	/txt/en/students/10004.txt
+10005	Hoshino	Abydos	3	Main	Tanker	Pierce	HeavyArmor	Archive	/txt/en/students/10005.txt
+10006	Iori	Gehenna	3	Main	DamageDealer	Pierce	HeavyArmor	Archive	/txt/en/students/10006.txt
+10007	Maki	Millennium	3	Main	DamageDealer	Pierce	LightArmor	Archive	/txt/en/students/10007.txt
+10008	Neru	Millennium	3	Main	DamageDealer	Pierce	LightArmor	Archive	/txt/en/students/10008.txt
+10009	Izumi	Gehenna	3	Main	DamageDealer	Explosion	LightArmor	Archive	/txt/en/students/10009.txt
+10010	Shiroko	Abydos	3	Main	DamageDealer	Explosion	LightArmor	Archive	/txt/en/students/10010.txt
+10011	Shun	Shanhaijing	3	Main	DamageDealer	Explosion	LightArmor	Archive	/txt/en/students/10011.txt
+10012	Sumire	Millennium	3	Main	DamageDealer	Pierce	Unarmed	Archive	/txt/en/students/10012.txt
+10013	Tsurugi	Trinity	3	Main	DamageDealer	Pierce	HeavyArmor	Archive	/txt/en/students/10013.txt
+10014	Izuna	Hyakkiyako	3	Main	DamageDealer	Mystic	LightArmor	Archive	/txt/en/students/10014.txt
+10015	Aris	Millennium	3	Main	DamageDealer	Mystic	Unarmed	Archive	/txt/en/students/10015.txt
+10016	Midori	Millennium	3	Main	DamageDealer	Pierce	LightArmor	Archive	/txt/en/students/10016.txt
+10017	Cherino	RedWinter	3	Main	DamageDealer	Pierce	LightArmor	Archive	/txt/en/students/10017.txt
+10018	Yuzu	Millennium	3	Main	DamageDealer	Pierce	Unarmed	Archive	/txt/en/students/10018.txt
+10019	Azusa	Trinity	3	Main	DamageDealer	Explosion	HeavyArmor	Archive	/txt/en/students/10019.txt
+10020	Koharu	Trinity	3	Main	Healer	Explosion	HeavyArmor	Archive	/txt/en/students/10020.txt
+10021	Azusa (Swimsuit)	Trinity	3	Main	DamageDealer	Mystic	LightArmor	Limited	/txt/en/students/10021.txt
+10022	Hina (Swimsuit)	Gehenna	3	Main	DamageDealer	Explosion	HeavyArmor	Limited	/txt/en/students/10022.txt
+10023	Iori (Swimsuit)	Gehenna	3	Main	DamageDealer	Explosion	Unarmed	Limited	/txt/en/students/10023.txt
+10024	Shiroko (Cycling)	Abydos	3	Main	DamageDealer	Mystic	HeavyArmor	Archive	/txt/en/students/10024.txt
+10025	Shun (Small)	Shanhaijing	3	Main	DamageDealer	Explosion	LightArmor	Archive	/txt/en/students/10025.txt
+10026	Neru (Bunny)	Millennium	3	Main	Tanker	Explosion	HeavyArmor	Limited	/txt/en/students/10026.txt
+10027	Karin (Bunny)	Millennium	3	Main	DamageDealer	Mystic	HeavyArmor	Limited	/txt/en/students/10027.txt
+10028	Asuna (Bunny)	Millennium	3	Main	Supporter	Mystic	LightArmor	Archive	/txt/en/students/10028.txt
+10029	Natsu	Trinity	3	Main	Tanker	Mystic	HeavyArmor	Archive	/txt/en/students/10029.txt
+10030	Chinatsu (Hot Spring)	Gehenna	3	Main	Supporter	Mystic	LightArmor	Archive	/txt/en/students/10030.txt
+10031	Aru (New Year)	Gehenna	3	Main	DamageDealer	Pierce	Unarmed	Limited	/txt/en/students/10031.txt
+10032	Mutsuki (New Year)	Gehenna	3	Main	DamageDealer	Mystic	HeavyArmor	Limited	/txt/en/students/10032.txt
+10033	Wakamo	Hyakkiyako	3	Main	DamageDealer	Mystic	LightArmor	Fes	/txt/en/students/10033.txt
+10034	Mimori	Hyakkiyako	3	Main	Supporter	Mystic	LightArmor	Permanent	/txt/en/students/10034.txt
+10035	Ui	Trinity	3	Main	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/10035.txt
+10036	Hinata	Trinity	3	Main	DamageDealer	Mystic	HeavyArmor	Permanent	/txt/en/students/10036.txt
+10037	Marina	RedWinter	3	Main	Tanker	Pierce	LightArmor	Permanent	/txt/en/students/10037.txt
+10038	Miyako	SRT	3	Main	Tanker	Pierce	HeavyArmor	Permanent	/txt/en/students/10038.txt
+10039	Miyu	SRT	3	Main	Supporter	Pierce	LightArmor	Permanent	/txt/en/students/10039.txt
+10040	Tsukuyo	Hyakkiyako	3	Main	Tanker	Mystic	LightArmor	Permanent	/txt/en/students/10040.txt
+10041	Misaki	Arius	3	Main	DamageDealer	Explosion	Unarmed	Permanent	/txt/en/students/10041.txt
+10042	Atsuko	Arius	3	Main	Tanker	Explosion	Unarmed	Permanent	/txt/en/students/10042.txt
+10043	Wakamo (Swimsuit)	Hyakkiyako	3	Main	DamageDealer	Pierce	HeavyArmor	Permanent	/txt/en/students/10043.txt
+10044	Nonomi (Swimsuit)	Abydos	3	Main	DamageDealer	Explosion	Unarmed	Permanent	/txt/en/students/10044.txt
+10045	Hoshino (Swimsuit)	Abydos	3	Main	Supporter	Explosion	Unarmed	Fes	/txt/en/students/10045.txt
+10046	Izuna (Swimsuit)	Hyakkiyako	3	Main	DamageDealer	Mystic	Unarmed	Limited	/txt/en/students/10046.txt
+10047	Chise (Swimsuit)	Hyakkiyako	3	Main	Supporter	Mystic	LightArmor	Limited	/txt/en/students/10047.txt
+10048	Saori	Arius	3	Main	DamageDealer	Explosion	Unarmed	Permanent	/txt/en/students/10048.txt
+10049	Kazusa	Trinity	3	Main	DamageDealer	Pierce	HeavyArmor	Permanent	/txt/en/students/10049.txt
+10050	Kokona	Shanhaijing	3	Main	Healer	Pierce	Unarmed	Permanent	/txt/en/students/10050.txt
+10051	Utaha (Cheer Squad)	Millennium	3	Main	DamageDealer	Mystic	Unarmed	Permanent	/txt/en/students/10051.txt
+10052	Noa	Millennium	3	Main	Supporter	Mystic	Unarmed	Permanent	/txt/en/students/10052.txt
+10053	Yuuka (Track)	Millennium	3	Main	Tanker	Mystic	Unarmed	Limited	/txt/en/students/10053.txt
+10054	Mari (Track)	Trinity	3	Main	Healer	Mystic	Unarmed	Limited	/txt/en/students/10054.txt
+10055	Shigure	RedWinter	3	Main	DamageDealer	Explosion	HeavyArmor	Permanent	/txt/en/students/10055.txt
+10056	Serina (Christmas)	Trinity	3	Main	Supporter	Pierce	Unarmed	Permanent	/txt/en/students/10056.txt
+10057	Haruna (New Year)	Gehenna	3	Main	DamageDealer	Explosion	LightArmor	Limited	/txt/en/students/10057.txt
+10058	Mine	Trinity	3	Main	Tanker	Explosion	LightArmor	Permanent	/txt/en/students/10058.txt
+10059	Mika	Trinity	3	Main	DamageDealer	Pierce	LightArmor	Fes	/txt/en/students/10059.txt
+10060	Megu	Gehenna	3	Main	DamageDealer	Explosion	Unarmed	Permanent	/txt/en/students/10060.txt
+10061	Sakurako	Trinity	3	Main	DamageDealer	Mystic	Unarmed	Permanent	/txt/en/students/10061.txt
+10062	Toki	Millennium	3	Main	DamageDealer	Explosion	ElasticArmor	Limited	/txt/en/students/10062.txt
+10063	Koyuki	Millennium	3	Main	DamageDealer	Mystic	HeavyArmor	Permanent	/txt/en/students/10063.txt
+10064	Kayoko (New Year)	Gehenna	3	Main	Supporter	Mystic	Unarmed	Permanent	/txt/en/students/10064.txt
+10065	Kaho	Hyakkiyako	3	Main	DamageDealer	Mystic	HeavyArmor	Permanent	/txt/en/students/10065.txt
+10066	Aris (Maid)	Millennium	3	Main	DamageDealer	Mystic	LightArmor	Permanent	/txt/en/students/10066.txt
+10067	Toki (Bunny)	Millennium	3	Main	DamageDealer	Explosion	LightArmor	Permanent	/txt/en/students/10067.txt
+10068	Reisa	Trinity	3	Main	Tanker	Pierce	HeavyArmor	Permanent	/txt/en/students/10068.txt
+10069	Rumi	Shanhaijing	3	Main	Healer	Explosion	HeavyArmor	Permanent	/txt/en/students/10069.txt
+10070	Mina	Shanhaijing	3	Main	Supporter	Explosion	HeavyArmor	Permanent	/txt/en/students/10070.txt
+10071	Miyako (Swimsuit)	SRT	3	Main	Tanker	Explosion	HeavyArmor	Permanent	/txt/en/students/10071.txt
+10072	Saki (Swimsuit)	SRT	3	Main	Supporter	Explosion	HeavyArmor	Permanent	/txt/en/students/10072.txt
+10073	Ui (Swimsuit)	Trinity	3	Main	Supporter	Pierce	ElasticArmor	Limited	/txt/en/students/10073.txt
+10074	Hanako (Swimsuit)	Trinity	3	Main	DamageDealer	Sonic	HeavyArmor	Fes	/txt/en/students/10074.txt
+10075	Meru	RedWinter	3	Main	DamageDealer	Pierce	LightArmor	Permanent	/txt/en/students/10075.txt
+10076	Kotori (Cheer Squad)	Millennium	3	Main	DamageDealer	Explosion	Unarmed	Permanent	/txt/en/students/10076.txt
+10077	Ichika	Trinity	3	Main	DamageDealer	Sonic	HeavyArmor	Permanent	/txt/en/students/10077.txt
+10078	Kasumi	Gehenna	3	Main	DamageDealer	Sonic	HeavyArmor	Permanent	/txt/en/students/10078.txt
+10079	Misaka Mikoto	Tokiwadai	3	Main	DamageDealer	Pierce	HeavyArmor	Limited	/txt/en/students/10079.txt
+10080	Shokuhou Misaki	Tokiwadai	3	Main	Supporter	Explosion	HeavyArmor	Limited	/txt/en/students/10080.txt
+10081	Yukari	Hyakkiyako	3	Main	DamageDealer	Sonic	HeavyArmor	Permanent	/txt/en/students/10081.txt
+10082	Renge	Hyakkiyako	3	Main	DamageDealer	Sonic	HeavyArmor	Permanent	/txt/en/students/10082.txt
+10083	Kikyou	Hyakkiyako	3	Main	Supporter	Sonic	HeavyArmor	Permanent	/txt/en/students/10083.txt
+10084	Kotama (Camp)	Millennium	3	Main	Supporter	Pierce	HeavyArmor	Permanent	/txt/en/students/10084.txt
+10085	Hare (Camp)	Millennium	3	Main	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/10085.txt
+10086	Hina (Dress)	Gehenna	3	Main	DamageDealer	Explosion	ElasticArmor	Fes	/txt/en/students/10086.txt
+10087	Ako (Dress)	Gehenna	3	Main	Supporter	Explosion	Unarmed	Limited	/txt/en/students/10087.txt
+10088	Kayoko (Dress)	Gehenna	3	Main	DamageDealer	Pierce	LightArmor	Permanent	/txt/en/students/10088.txt
+10089	Aru (Dress)	Gehenna	3	Main	Supporter	Pierce	HeavyArmor	Permanent	/txt/en/students/10089.txt
+10090	Umika	Hyakkiyako	3	Main	DamageDealer	Mystic	Unarmed	Permanent	/txt/en/students/10090.txt
+10091	Kazusa (Band)	Trinity	3	Main	DamageDealer	Explosion	Unarmed	Limited	/txt/en/students/10091.txt
+10092	Yoshimi (Band)	Trinity	3	Main	DamageDealer	Explosion	Unarmed	Limited	/txt/en/students/10092.txt
+10093	Kirara	Gehenna	3	Main	DamageDealer	Sonic	LightArmor	Permanent	/txt/en/students/10093.txt
+10094	Momoi (Maid)	Millennium	3	Main	DamageDealer	Sonic	LightArmor	Permanent	/txt/en/students/10094.txt
+10095	Midori (Maid)	Millennium	3	Main	DamageDealer	Sonic	LightArmor	Permanent	/txt/en/students/10095.txt
+10096	Kanna (Swimsuit)	Valkyrie	3	Main	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/10096.txt
+10097	Moe (Swimsuit)	SRT	3	Main	DamageDealer	Sonic	Unarmed	Permanent	/txt/en/students/10097.txt
+10098	Hoshino (Armed)	Abydos	3	Main	Tanker	Mystic	HeavyArmor	Fes	/txt/en/students/10098.txt
+10099	Hoshino (Armed)	Abydos	3	Main	DamageDealer	Mystic	HeavyArmor	Fes	/txt/en/students/10099.txt
+10100	Shiroko*Terror	Abydos	3	Main	DamageDealer	Mystic	Unarmed	Fes	/txt/en/students/10100.txt
+10101	Saori (Swimsuit)	Arius	3	Main	DamageDealer	Mystic	HeavyArmor	Limited	/txt/en/students/10101.txt
+10102	Hiyori (Swimsuit)	Arius	3	Main	DamageDealer	Pierce	HeavyArmor	Limited	/txt/en/students/10102.txt
+10103	Marina (Qipao)	RedWinter	3	Main	DamageDealer	Pierce	HeavyArmor	Permanent	/txt/en/students/10103.txt
+10104	Reijo	Shanhaijing	3	Main	Supporter	Mystic	HeavyArmor	Permanent	/txt/en/students/10104.txt
+10105	Mari (Pop Idol)	Trinity	3	Main	Healer	Explosion	HeavyArmor	Limited	/txt/en/students/10105.txt
+10106	Sakurako (Pop Idol)	Trinity	3	Main	Supporter	Explosion	HeavyArmor	Limited	/txt/en/students/10106.txt
+10107	Chiaki	Gehenna	3	Main	DamageDealer	Sonic	Unarmed	Permanent	/txt/en/students/10107.txt
+10108	Yuuka (Pajamas)	Millennium	3	Main	Tanker	Explosion	HeavyArmor	Permanent	/txt/en/students/10108.txt
+10109	Noa (Pajamas)	Millennium	3	Main	DamageDealer	Pierce	LightArmor	Permanent	/txt/en/students/10109.txt
+10110	Seia	Trinity	3	Main	Supporter	Pierce	ElasticArmor	Limited	/txt/en/students/10110.txt
+10111	Neru (School)	Millennium	3	Main	DamageDealer	Pierce	ElasticArmor	Fes	/txt/en/students/10111.txt
+10112	Asuna (School)	Millennium	3	Main	Supporter	Explosion	HeavyArmor	Limited	/txt/en/students/10112.txt
+10113	Sena (Casual)	Gehenna	3	Main	Healer	Sonic	HeavyArmor	Permanent	/txt/en/students/10113.txt
+10114	Juri (Part-Timer)	Gehenna	3	Main	Tanker	Mystic	LightArmor	Permanent	/txt/en/students/10114.txt
+10115	Rei	Millennium	3	Main	DamageDealer	Sonic	LightArmor	Permanent	/txt/en/students/10115.txt
+10116	Saori (Dress)	Arius	3	Main	DamageDealer	Sonic	LightArmor	Permanent	/txt/en/students/10116.txt
+10117	Hikari	Highlander	3	Main	Supporter	Sonic	LightArmor	Limited	/txt/en/students/10117.txt
+10118	Nozomi	Highlander	3	Main	DamageDealer	Sonic	LightArmor	Limited	/txt/en/students/10118.txt
+10119	Nagusa	Hyakkiyako	3	Main	DamageDealer	Sonic	ElasticArmor	Permanent	/txt/en/students/10119.txt
+10120	Natsu (Band)	Trinity	3	Main	Healer	Explosion	Unarmed	Permanent	/txt/en/students/10120.txt
+10121	Yukari (Swimsuit)	Hyakkiyako	3	Main	DamageDealer	Pierce	LightArmor	Permanent	/txt/en/students/10121.txt
+10122	Mika (Swimsuit)	Trinity	3	Main	DamageDealer	Sonic	Unarmed	Fes	/txt/en/students/10122.txt
+10123	Seia (Swimsuit)	Trinity	3	Main	Supporter	Pierce	Unarmed	Limited	/txt/en/students/10123.txt
+10124	Hasumi (Swimsuit)	Trinity	3	Main	DamageDealer	Pierce	LightArmor	Limited	/txt/en/students/10124.txt
+10125	Eri	WildHunt	3	Main	DamageDealer	Sonic	Unarmed	Permanent	/txt/en/students/10125.txt
+10126	Kanoe	WildHunt	3	Main	Tanker	Mystic	HeavyArmor	Permanent	/txt/en/students/10126.txt
+10127	Miyo	WildHunt	3	Main	Supporter	Sonic	ElasticArmor	Permanent	/txt/en/students/10127.txt
+10128	Fuyu	WildHunt	3	Main	Supporter	Sonic	Unarmed	Permanent	/txt/en/students/10128.txt
+10129	Suzumi (Magical)	Trinity	3	Main	Supporter	Sonic	Unarmed	Limited	/txt/en/students/10129.txt
+10130	Subaru	Arius	3	Main	DamageDealer	Mystic	Unarmed	Permanent	/txt/en/students/10130.txt
+10131	Takane	RedWinter	3	Main	Healer	Mystic	LightArmor	Permanent	/txt/en/students/10131.txt
+10132	Tsukuyo (Dress)	Hyakkiyako	3	Main	Tanker	Pierce	LightArmor	Permanent	/txt/en/students/10132.txt
+10133	Rio (Armed)	Millennium	3	Main	DamageDealer	Explosion	Unarmed	Limited	/txt/en/students/10133.txt
+10134	Aris (Armed)	Millennium	3	Main	DamageDealer	Mystic	CompositeArmor	Fes	/txt/en/students/10134.txt
+10135	Kei	Millennium	3	Main	Supporter	Mystic	CompositeArmor	Fes	/txt/en/students/10135.txt
+10136	Eimi (Armed)	Millennium	3	Main	DamageDealer	Explosion	LightArmor	Permanent	/txt/en/students/10136.txt
+10137	Konoka	Valkyrie	3	Main	Tanker	Mystic	LightArmor	Permanent	/txt/en/students/10137.txt
+10138	Rena	WildHunt	3	Main	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/10138.txt
+10139	Niko	SRT	3	Main	Supporter	Explosion	ElasticArmor	Limited	/txt/en/students/10139.txt
+10140	Kurumi	SRT	3	Main	Tanker	Explosion	LightArmor	Limited	/txt/en/students/10140.txt
+10141	Haruka (Dress)	Gehenna	3	Main	DamageDealer	Explosion	LightArmor	Permanent	/txt/en/students/10141.txt
+10142	Nagusa (Swimsuit)	Hyakkiyako	3	Main	Supporter	Explosion	HeavyArmor	Permanent	/txt/en/students/10142.txt
+10143	Shun (Swimsuit)	Shanhaijing	3	Main	DamageDealer	Sonic	LightArmor	Permanent	/txt/en/students/10143.txt
+10144	Shunling (Swimsuit)	Shanhaijing	3	Main	DamageDealer	Sonic	LightArmor	Permanent	/txt/en/students/10144.txt
+10145	Kisaki (Swimsuit)	Shanhaijing	3	Main	Supporter	Sonic	ElasticArmor	Permanent	/txt/en/students/10145.txt
+10146	Makoto (Swimsuit)	Gehenna	3	Main	DamageDealer	Mystic	HeavyArmor	Limited	/txt/en/students/10146.txt
+10147	Satsuki (Swimsuit)	Gehenna	3	Main	Healer	Sonic	ElasticArmor	Limited	/txt/en/students/10147.txt
+10148	Iroha (Swimsuit)	Gehenna	3	Main	DamageDealer	Explosion	Unarmed	Fes	/txt/en/students/10148.txt
+10149	Kokoro	Odyssey	3	Main	Supporter	Mystic	Unarmed	Permanent	/txt/en/students/10149.txt
+10150	Kotone	Odyssey	3	Main	Tanker	Explosion	Unarmed	Permanent	/txt/en/students/10150.txt
+10151	Anna	RedWinter	3	Main	DamageDealer	Pierce	LightArmor	Permanent	/txt/en/students/10151.txt
+10152	Tsumugi	WildHunt	3	Main	Tanker	Pierce	Unarmed	Permanent	/txt/en/students/10152.txt
+10153	Hifumi (Racing)	Trinity	3	Main	DamageDealer	Explosion	Unarmed	Limited	/txt/en/students/10153.txt
+10154	Manami	WildHunt	3	Main	Tanker	Sonic	Unarmed	Permanent	/txt/en/students/10154.txt
+13000	Akane	Millennium	2	Main	Supporter	Pierce	LightArmor	Permanent	/txt/en/students/13000.txt
+13001	Chise	Hyakkiyako	2	Main	DamageDealer	Mystic	HeavyArmor	Permanent	/txt/en/students/13001.txt
+13002	Akari	Gehenna	2	Main	DamageDealer	Explosion	HeavyArmor	Permanent	/txt/en/students/13002.txt
+13003	Hasumi	Trinity	2	Main	DamageDealer	Pierce	HeavyArmor	Permanent	/txt/en/students/13003.txt
+13004	Nonomi	Abydos	2	Main	DamageDealer	Pierce	LightArmor	Event	/txt/en/students/13004.txt
+13005	Kayoko	Gehenna	2	Main	Supporter	Explosion	HeavyArmor	Permanent	/txt/en/students/13005.txt
+13006	Mutsuki	Gehenna	2	Main	DamageDealer	Explosion	LightArmor	Permanent	/txt/en/students/13006.txt
+13007	Junko	Gehenna	2	Main	DamageDealer	Pierce	LightArmor	Permanent	/txt/en/students/13007.txt
+13008	Serika	Abydos	2	Main	DamageDealer	Explosion	LightArmor	Permanent	/txt/en/students/13008.txt
+13009	Tsubaki	Hyakkiyako	2	Main	Tanker	Pierce	Unarmed	Permanent	/txt/en/students/13009.txt
+13010	Yuuka	Millennium	2	Main	Tanker	Explosion	HeavyArmor	Permanent	/txt/en/students/13010.txt
+13011	Momoi	Millennium	2	Main	DamageDealer	Pierce	LightArmor	Permanent	/txt/en/students/13011.txt
+13012	Kirino	Valkyrie	2	Main	Supporter	Explosion	Unarmed	Permanent	/txt/en/students/13012.txt
+13013	Momiji	RedWinter	2	Main	DamageDealer	Sonic	HeavyArmor	Permanent	/txt/en/students/13013.txt
+13014	Renge (Swimsuit)	Hyakkiyako	2	Main	DamageDealer	Sonic	Unarmed	Permanent	/txt/en/students/13014.txt
+16000	Haruka	Gehenna	1	Main	Tanker	Explosion	LightArmor	Permanent	/txt/en/students/16000.txt
+16001	Asuna	Millennium	1	Main	DamageDealer	Mystic	LightArmor	Permanent	/txt/en/students/16001.txt
+16002	Kotori	Millennium	1	Main	Supporter	Pierce	LightArmor	Permanent	/txt/en/students/16002.txt
+16003	Suzumi	Trinity	1	Main	Supporter	Explosion	HeavyArmor	Permanent	/txt/en/students/16003.txt
+16004	Pina	Hyakkiyako	1	Main	DamageDealer	Pierce	LightArmor	Permanent	/txt/en/students/16004.txt
+16005	Tsurugi (Swimsuit)	Trinity	1	Main	DamageDealer	Mystic	Unarmed	Event	/txt/en/students/16005.txt
+16006	Izumi (Swimsuit)	Gehenna	1	Main	Supporter	Explosion	LightArmor	Event	/txt/en/students/16006.txt
+16007	Tomoe	RedWinter	1	Main	Supporter	Pierce	Unarmed	Event	/txt/en/students/16007.txt
+16008	Fubuki	Valkyrie	1	Main	DamageDealer	Pierce	HeavyArmor	Event	/txt/en/students/16008.txt
+16009	Michiru	Hyakkiyako	1	Main	DamageDealer	Mystic	LightArmor	Event	/txt/en/students/16009.txt
+16010	Hibiki (Cheer Squad)	Millennium	1	Main	DamageDealer	Explosion	LightArmor	Event	/txt/en/students/16010.txt
+16011	Hasumi (Track)	Trinity	1	Main	DamageDealer	Mystic	Unarmed	Event	/txt/en/students/16011.txt
+16012	Junko (New Year)	Gehenna	1	Main	DamageDealer	Mystic	HeavyArmor	Event	/txt/en/students/16012.txt
+16013	Koharu (Swimsuit)	Trinity	1	Main	DamageDealer	Mystic	HeavyArmor	Event	/txt/en/students/16013.txt
+16014	Ibuki	Gehenna	1	Main	Supporter	Mystic	HeavyArmor	Event	/txt/en/students/16014.txt
+16015	Airi (Band)	Trinity	1	Main	DamageDealer	Explosion	Unarmed	Event	/txt/en/students/16015.txt
+16016	Mine (Pop Idol)	Trinity	1	Main	Tanker	Explosion	HeavyArmor	Event	/txt/en/students/16016.txt
+16017	Aoba	Highlander	1	Main	Tanker	Sonic	LightArmor	Event	/txt/en/students/16017.txt
+16018	Rabu	Trinity	1	Main	DamageDealer	Sonic	Unarmed	Event	/txt/en/students/16018.txt
+16019	Toki (Armed)	Millennium	1	Main	Supporter	Pierce	LightArmor	Event	/txt/en/students/16019.txt
+16020	Otogi	SRT	1	Main	DamageDealer	Explosion	Unarmed	Event	/txt/en/students/16020.txt
+20000	Hibiki	Millennium	3	Support	DamageDealer	Explosion	HeavyArmor	Archive	/txt/en/students/20000.txt
+20001	Karin	Millennium	3	Support	DamageDealer	Pierce	HeavyArmor	Archive	/txt/en/students/20001.txt
+20002	Saya	Shanhaijing	3	Support	DamageDealer	Explosion	LightArmor	Archive	/txt/en/students/20002.txt
+20003	Mashiro	Trinity	3	Support	DamageDealer	Explosion	HeavyArmor	Archive	/txt/en/students/20003.txt
+20004	Mashiro (Swimsuit)	Trinity	3	Support	DamageDealer	Mystic	LightArmor	Limited	/txt/en/students/20004.txt
+20005	Hifumi (Swimsuit)	Trinity	3	Support	Vehicle	Pierce	HeavyArmor	Archive	/txt/en/students/20005.txt
+20006	Saya (Casual)	Shanhaijing	3	Support	DamageDealer	Pierce	Unarmed	Archive	/txt/en/students/20006.txt
+20007	Hatsune Miku	ETC	3	Support	Supporter	Explosion	LightArmor	Limited	/txt/en/students/20007.txt
+20008	Ako	Gehenna	3	Support	Supporter	Mystic	HeavyArmor	Archive	/txt/en/students/20008.txt
+20009	Cherino (Hot Spring)	RedWinter	3	Support	Vehicle	Explosion	HeavyArmor	Archive	/txt/en/students/20009.txt
+20010	Nodoka (Hot Spring)	RedWinter	3	Support	Healer	Explosion	Unarmed	Archive	/txt/en/students/20010.txt
+20011	Serika (New Year)	Abydos	3	Support	Supporter	Pierce	Unarmed	Archive	/txt/en/students/20011.txt
+20012	Sena	Gehenna	3	Support	Vehicle	Mystic	LightArmor	Archive	/txt/en/students/20012.txt
+20013	Chihiro	Millennium	3	Support	DamageDealer	Pierce	HeavyArmor	Archive	/txt/en/students/20013.txt
+20014	Saki	SRT	3	Support	DamageDealer	Pierce	Unarmed	Permanent	/txt/en/students/20014.txt
+20015	Kaede	Hyakkiyako	3	Support	Supporter	Explosion	Unarmed	Permanent	/txt/en/students/20015.txt
+20016	Iroha	Gehenna	3	Support	Vehicle	Mystic	HeavyArmor	Permanent	/txt/en/students/20016.txt
+20017	Hiyori	Arius	3	Support	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/20017.txt
+20018	Moe	SRT	3	Support	DamageDealer	Pierce	LightArmor	Permanent	/txt/en/students/20018.txt
+20019	Akane (Bunny)	Millennium	3	Support	DamageDealer	Mystic	HeavyArmor	Permanent	/txt/en/students/20019.txt
+20020	Himari	Millennium	3	Support	Supporter	Pierce	LightArmor	Permanent	/txt/en/students/20020.txt
+20021	Hanae (Christmas)	Trinity	3	Support	Healer	Mystic	Unarmed	Permanent	/txt/en/students/20021.txt
+20022	Fuuka (New Year)	Gehenna	3	Support	Supporter	Pierce	Unarmed	Limited	/txt/en/students/20022.txt
+20023	Kanna	Valkyrie	3	Support	DamageDealer	Pierce	HeavyArmor	Permanent	/txt/en/students/20023.txt
+20024	Nagisa	Trinity	3	Support	DamageDealer	Explosion	HeavyArmor	Limited	/txt/en/students/20024.txt
+20025	Haruka (New Year)	Gehenna	3	Support	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/20025.txt
+20026	Minori	RedWinter	3	Support	DamageDealer	Explosion	Unarmed	Permanent	/txt/en/students/20026.txt
+20027	Shiroko (Swimsuit)	Abydos	3	Support	DamageDealer	Mystic	LightArmor	Permanent	/txt/en/students/20027.txt
+20028	Hinata (Swimsuit)	Trinity	3	Support	DamageDealer	Explosion	LightArmor	Limited	/txt/en/students/20028.txt
+20029	Mimori (Swimsuit)	Hyakkiyako	3	Support	Supporter	Mystic	Unarmed	Permanent	/txt/en/students/20029.txt
+20030	Haruna (Track)	Gehenna	3	Support	Healer	Sonic	HeavyArmor	Permanent	/txt/en/students/20030.txt
+20031	Shigure (Hot Spring)	RedWinter	3	Support	Healer	Pierce	Unarmed	Permanent	/txt/en/students/20031.txt
+20032	Eimi (Swimsuit)	Millennium	3	Support	Supporter	Mystic	Unarmed	Permanent	/txt/en/students/20032.txt
+20033	Makoto	Gehenna	3	Support	DamageDealer	Pierce	Unarmed	Limited	/txt/en/students/20033.txt
+20034	Akari (New Year)	Gehenna	3	Support	Vehicle	Mystic	Unarmed	Permanent	/txt/en/students/20034.txt
+20035	Tsubaki (Guide)	Hyakkiyako	3	Support	Supporter	Pierce	HeavyArmor	Permanent	/txt/en/students/20035.txt
+20036	Serika (Swimsuit)	Abydos	3	Support	DamageDealer	Mystic	HeavyArmor	Permanent	/txt/en/students/20036.txt
+20037	Fubuki (Swimsuit)	Valkyrie	3	Support	DamageDealer	Explosion	HeavyArmor	Permanent	/txt/en/students/20037.txt
+20038	Tomoe (Qipao)	RedWinter	3	Support	Supporter	Mystic	Unarmed	Permanent	/txt/en/students/20038.txt
+20039	Kisaki	Shanhaijing	3	Support	Supporter	Sonic	ElasticArmor	Permanent	/txt/en/students/20039.txt
+20040	Satsuki	Gehenna	3	Support	DamageDealer	Explosion	HeavyArmor	Permanent	/txt/en/students/20040.txt
+20041	Rio	Millennium	3	Support	Supporter	Mystic	ElasticArmor	Fes	/txt/en/students/20041.txt
+20042	Maki (Camp)	Millennium	3	Support	DamageDealer	Explosion	HeavyArmor	Permanent	/txt/en/students/20042.txt
+20043	Izumi (New Year)	Gehenna	3	Support	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/20043.txt
+20044	Sumire (Part-Timer)	Millennium	3	Support	Supporter	Pierce	LightArmor	Permanent	/txt/en/students/20044.txt
+20045	Pina (Guide)	Hyakkiyako	3	Support	DamageDealer	Explosion	HeavyArmor	Permanent	/txt/en/students/20045.txt
+20046	Niya	Hyakkiyako	3	Support	DamageDealer	Sonic	HeavyArmor	Permanent	/txt/en/students/20046.txt
+20047	Kikyou (Swimsuit)	Hyakkiyako	3	Support	Supporter	Sonic	HeavyArmor	Permanent	/txt/en/students/20047.txt
+20048	Nagisa (Swimsuit)	Trinity	3	Support	Supporter	Sonic	ElasticArmor	Fes	/txt/en/students/20048.txt
+20049	Misaki (Swimsuit)	Arius	3	Support	DamageDealer	Explosion	Unarmed	Permanent	/txt/en/students/20049.txt
+20050	Ritsu	WildHunt	3	Support	Supporter	Mystic	Unarmed	Permanent	/txt/en/students/20050.txt
+20051	Reisa (Magical)	Trinity	3	Support	Healer	Sonic	Unarmed	Limited	/txt/en/students/20051.txt
+20052	Yakumo	RedWinter	3	Support	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/20052.txt
+20053	Michiru (Dress)	Hyakkiyako	3	Support	Healer	Explosion	LightArmor	Permanent	/txt/en/students/20053.txt
+20054	Himari (Armed)	Millennium	3	Support	Vehicle	Pierce	ElasticArmor	Limited	/txt/en/students/20054.txt
+20055	Yuzu (Armed)	Millennium	3	Support	Supporter	Mystic	Unarmed	Permanent	/txt/en/students/20055.txt
+20056	Koyuki (Pajamas)	Millennium	3	Support	Supporter	Mystic	LightArmor	Permanent	/txt/en/students/20056.txt
+20057	Akane (School)	Millennium	3	Support	DamageDealer	Explosion	LightArmor	Permanent	/txt/en/students/20057.txt
+20058	Erika	Gehenna	3	Support	Supporter	Sonic	LightArmor	Permanent	/txt/en/students/20058.txt
+20059	Mutsuki (Dress)	Gehenna	3	Support	DamageDealer	Mystic	HeavyArmor	Permanent	/txt/en/students/20059.txt
+20060	Ibuki (Swimsuit)	Gehenna	3	Support	Supporter	Explosion	Unarmed	Fes	/txt/en/students/20060.txt
+20061	Kasumi (Swimsuit)	Gehenna	3	Support	Supporter	Pierce	Unarmed	Permanent	/txt/en/students/20061.txt
+20062	Erina	RedWinter	3	Support	Supporter	Sonic	LightArmor	Permanent	/txt/en/students/20062.txt
+20063	Azusa (Racing)	Trinity	3	Support	Supporter	Explosion	Unarmed	Limited	/txt/en/students/20063.txt
+20064	Urara	WildHunt	3	Support	Supporter	Pierce	Unarmed	Permanent	/txt/en/students/20064.txt
+23000	Airi	Trinity	2	Support	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/23000.txt
+23001	Fuuka	Gehenna	2	Support	Healer	Explosion	HeavyArmor	Permanent	/txt/en/students/23001.txt
+23002	Hanae	Trinity	2	Support	Healer	Explosion	HeavyArmor	Permanent	/txt/en/students/23002.txt
+23003	Hare	Millennium	2	Support	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/23003.txt
+23004	Utaha	Millennium	2	Support	DamageDealer	Pierce	HeavyArmor	Permanent	/txt/en/students/23004.txt
+23005	Ayane	Abydos	2	Support	Healer	Pierce	LightArmor	Permanent	/txt/en/students/23005.txt
+23006	Shizuko	Hyakkiyako	2	Support	Supporter	Mystic	Unarmed	Permanent	/txt/en/students/23006.txt
+23007	Hanako	Trinity	2	Support	Healer	Pierce	Unarmed	Permanent	/txt/en/students/23007.txt
+23008	Mari	Trinity	2	Support	Supporter	Mystic	Unarmed	Permanent	/txt/en/students/23008.txt
+26000	Chinatsu	Gehenna	1	Support	Healer	Pierce	LightArmor	Permanent	/txt/en/students/26000.txt
+26001	Kotama	Millennium	1	Support	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/26001.txt
+26002	Juri	Gehenna	1	Support	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/26002.txt
+26003	Serina	Trinity	1	Support	Healer	Mystic	LightArmor	Permanent	/txt/en/students/26003.txt
+26004	Shimiko	Trinity	1	Support	Supporter	Explosion	LightArmor	Permanent	/txt/en/students/26004.txt
+26005	Yoshimi	Trinity	1	Support	DamageDealer	Pierce	HeavyArmor	Permanent	/txt/en/students/26005.txt
+26006	Nodoka	RedWinter	1	Support	Supporter	Explosion	HeavyArmor	Event	/txt/en/students/26006.txt
+26007	Ayane (Swimsuit)	Abydos	1	Support	Vehicle	Pierce	LightArmor	Event	/txt/en/students/26007.txt
+26008	Shizuko (Swimsuit)	Hyakkiyako	1	Support	Supporter	Mystic	HeavyArmor	Event	/txt/en/students/26008.txt
+26009	Yuzu (Maid)	Millennium	1	Support	DamageDealer	Explosion	ElasticArmor	Event	/txt/en/students/26009.txt
+26010	Miyu (Swimsuit)	SRT	1	Support	DamageDealer	Explosion	LightArmor	Event	/txt/en/students/26010.txt
+26011	Saten Ruiko	Sakugawa	1	Support	DamageDealer	Pierce	Unarmed	Event	/txt/en/students/26011.txt
+26012	Kirino (Swimsuit)	Valkyrie	1	Support	Supporter	Mystic	HeavyArmor	Event	/txt/en/students/26012.txt
+26013	Atsuko (Swimsuit)	Arius	1	Support	Healer	Sonic	Unarmed	Event	/txt/en/students/26013.txt
+26014	Karin (School)	Millennium	1	Support	DamageDealer	Explosion	HeavyArmor	Event	/txt/en/students/26014.txt
+26015	Ichika (Swimsuit)	Trinity	1	Support	Supporter	Sonic	Unarmed	Event	/txt/en/students/26015.txt
+26016	Chiaki (Swimsuit)	Gehenna	1	Support	DamageDealer	Pierce	HeavyArmor	Event	/txt/en/students/26016.txt
+26017	Rana	RedWinter	1	Support	Vehicle	Explosion	Unarmed	Event	/txt/en/students/26017.txt

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碧蓝档案 · 学生出场率查询</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4b8a'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EBA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo"><span>BA</span></div>
+    <div class="brand-text">
+      <h1>学生出场率查询</h1>
+      <p>总力战 / 大决战 · 日服 · 数据源 Plana&nbsp;Stats</p>
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <div class="datum" id="datum">
+      <div class="datum-main"><span class="pulse"></span><b id="db-date">载入中…</b></div>
+      <div class="datum-sub" id="db-count">正在读取本地数据库</div>
+    </div>
+    <button id="refresh-btn" class="btn-refresh" title="检查上游是否有新一期数据">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 5v6h-6"/></svg>
+      <span>刷新</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <aside class="sidebar">
+    <section class="panel students-panel">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="搜索学生名字或 ID" autocomplete="off" spellcheck="false">
+        <button id="search-clear" class="search-clear" aria-label="清除" hidden>×</button>
+      </div>
+      <div class="panel-label">
+        <span>学生一览 · 按平均出场率</span>
+        <span id="stu-total" class="counter"></span>
+      </div>
+      <div id="student-list" class="scroll list"></div>
+    </section>
+
+    <section class="panel raids-panel">
+      <div class="panel-label raids-label">
+        <span id="raid-label">登场场次</span>
+        <label class="toggle" title="打开后只显示「1-20000 名」出场率 > 20% 的场次">
+          <input type="checkbox" id="only-one">
+          <i></i><span>仅看一档</span>
+        </label>
+      </div>
+      <div id="raid-list" class="scroll list"></div>
+    </section>
+  </aside>
+
+  <section id="detail" class="detail">
+    <div class="empty-state">
+      <div class="empty-art"><div class="ring"></div><div class="dot"></div></div>
+      <h2>从左侧选一名学生</h2>
+      <p>选中学生后，会列出该学生在 <b>1-20000 名</b> 出场率超过 20% 的全部总力战 / 大决战（大决战按单护甲拆开）。<br>再点任意一场，右侧显示该场次四个分段的使用率、自出占比与开专分布。</p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="i18n.js"></script>
+<script src="avatars.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
