@@ -113,7 +113,14 @@
   function renderHeader(meta) {
     meta = meta || state.data.meta;
     $('#db-date').textContent = `数据更新至 ${fmtDate(meta.latestDate)}`;
-    $('#db-count').textContent = `${meta.raidCount} 期 · ${meta.blockCount} 个护甲场次 · 生成于 ${meta.generatedAt}`;
+    // 场次数：大决战同一期的多个护甲只计 1 次
+    const all = Object.values(state.data.raids || {});
+    const taN = all.filter((r) => r.type !== 'GA').length;
+    const gaN = new Set(all.filter((r) => r.type === 'GA').map((r) => r.db)).size;
+    const eff = all.length ? taN + gaN : meta.raidCount;
+    const countEl = $('#db-count');
+    countEl.textContent = `${meta.raidCount} 期 · ${eff} 个场次 · 生成于 ${meta.generatedAt}`;
+    countEl.title = `总力战 ${taN} 场 + 大决战 ${gaN} 期（大决战每期 3 个护甲只计 1 次，原始共 ${meta.blockCount} 个护甲场次）`;
   }
 
   /* ---------- students ---------- */
@@ -161,11 +168,14 @@
       });
     }
     if (state.sortBy) {
-      const val = (e) => {
-        const b = e.br.find((x) => x.b === state.sortBy);
-        return b ? b.u : -1;
-      };
-      list = list.slice().sort((x, y) => val(y) - val(x));
+      // 只改顺序，不筛行；计数仍按「该分段 > 20% 的期数」算
+      list = list.slice().sort((x, y) => {
+        const val = (e) => {
+          const b = e.br.find((z) => z.b === state.sortBy);
+          return b ? b.u : -1;
+        };
+        return val(y) - val(x);
+      });
     }
     return list;
   }
@@ -184,7 +194,18 @@
       return;
     }
     const list = visibleRaids(state.sid);
-    label.textContent = `登场场次 · ${list.length}`;
+    // 计数按「期」去重：同一期大决战的多个护甲只算 1 次
+    const periodCount = (arr) => new Set(arr.map((e) => (state.data.raids[e.k] || {}).db || e.k)).size;
+    let counted = list;
+    if (state.sortBy) {
+      const qual = list.filter((e) => {
+        const b = e.br.find((x) => x.b === state.sortBy);
+        return b && b.u > 20;
+      });
+      if (qual.length) counted = qual;
+    }
+    label.textContent = `登场场次 · ${periodCount(counted)}`;
+    label.title = '同一期大决战的不同护甲只计 1 期' + (state.sortBy ? '；已按当前排序分段的 > 20% 统计' : '');
     if (!list.length) {
       box.appendChild(el('div', 'hint', state.onlyOne
         ? '该学生没有「1-20000 名 > 20%」的场次<br>（关掉「仅看一档」可查看其他分段达标的场次）'
@@ -359,13 +380,22 @@
     let statHtml = '';
     if (state.sortBy) {
       const list = visibleRaids(state.sid);
-      const vals = list
-        .map((e) => e.br.find((x) => x.b === state.sortBy))
-        .filter((b) => b && b.u > 20);
+      // 计数按「期」去重（同一期大决战的多个护甲算 1 期），平均值仍按全部达标护甲场次算
+      const periods = new Set();
+      const vals = [];
+      for (const e of list) {
+        const b = e.br.find((x) => x.b === state.sortBy);
+        if (!b || !(b.u > 20)) continue;
+        periods.add((state.data.raids[e.k] || {}).db || e.k);
+        vals.push(b.u);
+      }
       if (vals.length) {
-        const avg = vals.reduce((s, b) => s + b.u, 0) / vals.length;
+        const avg = vals.reduce((s2, v) => s2 + v, 0) / vals.length;
         const name = state.sortBy === 'Lunatic难度' ? 'Lunatic' : BR_LABEL[state.sortBy];
-        statHtml = `<div class="dh-stat"><small>${name} · ${vals.length} 场 &gt; 20%</small><b>${pct(avg, 2)}</b></div>`;
+        const tip = vals.length > periods.size
+          ? `${vals.length} 个护甲场次达标，同一期大决战的多个护甲合并为 1 期；平均值仍按这 ${vals.length} 个场次计算`
+          : '每期 1 个场次';
+        statHtml = `<div class="dh-stat" title="${tip}"><small>${name} · ${periods.size} 期 &gt; 20%</small><b>${pct(avg, 2)}</b></div>`;
       }
     }
 
