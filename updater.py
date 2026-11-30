@@ -109,7 +109,8 @@ def _conditions(con, runs_t, stud_t, rank_t, sids):
         assist_best[int(sid)] = (int(rank), int(crunid))
 
     rank_of = dict((int(c), int(r)) for c, r in
-                   con.sql(f"SELECT crunid, rank FROM {rank_t}").fetchall())
+                   con.sql(f"SELECT k.crunid, k.rank FROM {rank_t} k "
+                           f"WHERE k.crunid IN (SELECT DISTINCT crunid FROM {runs_t})").fetchall())
     order = sorted(rank_of.items(), key=lambda kv: kv[1])
 
     absent = {}
@@ -151,8 +152,13 @@ def _run_teams(con, runs_t, stud_t, armor, crunids):
 
 # ------------------------------------------------------------------ 计算一期
 
-def compute_db(path, meta):
-    """Return (raids, stats) for one database file."""
+def compute_db(path, meta, unf_path=None):
+    """Return (raids, stats) for one database file.
+
+    大决战的护甲排名必须用「完整榜单」算：官方 unfiltered_runs.parquet 里是一整张
+    榜（JP 约 26 万人），而 .db 里的 complete_runs 只有抓到队伍的 3~4 万人，
+    若在 .db 内部排名会整体前移（S37 弹力甲 12450 vs 真实 12848）。
+    """
     import duckdb
     con = duckdb.connect(path, read_only=True)
     tables = set(t for (t,) in con.sql("show tables").fetchall())
@@ -165,15 +171,22 @@ def compute_db(path, meta):
 
     # 大决战：每种护甲各有一份“该护甲分数排名”，分段按它来
     rank_tables = {}
+    if not is_ta and unf_path:
+        con.sql(f"CREATE OR REPLACE TEMP TABLE unf AS SELECT * FROM read_parquet('{unf_path}')")
     for t in pairs:
         armor = t[2]
         if not armor:
             rank_tables[''] = 'complete_runs'
             continue
         col = f'{armor}_point'
-        con.sql(f"CREATE OR REPLACE TEMP TABLE rk_{armor} AS "
-                f"SELECT crunid, row_number() OVER (ORDER BY {col} DESC) AS rank "
-                f"FROM complete_runs WHERE {col} IS NOT NULL")
+        if not is_ta and unf_path:
+            con.sql(f"CREATE OR REPLACE TEMP TABLE rk_{armor} AS "
+                    f"SELECT crunid, row_number() OVER (ORDER BY {col} DESC, rank ASC) AS rank "
+                    f"FROM unf WHERE {col} IS NOT NULL")
+        else:
+            con.sql(f"CREATE OR REPLACE TEMP TABLE rk_{armor} AS "
+                    f"SELECT crunid, row_number() OVER (ORDER BY {col} DESC, point DESC) AS rank "
+                    f"FROM complete_runs WHERE {col} IS NOT NULL")
         rank_tables[armor] = f'rk_{armor}'
 
     raids = {}
@@ -197,8 +210,12 @@ def compute_db(path, meta):
 
         per_sid = {}
         for label, lo, hi in ranges:
-            denom = con.sql(f"SELECT count(*) FROM {rank_t} WHERE rank BETWEEN {lo} AND {hi}").fetchall()[0][0]
-            denom = int(denom or 0)
+            nominal = int(con.sql(f"SELECT count(*) FROM {rank_t} WHERE rank BETWEEN {lo} AND {hi}").fetchall()[0][0] or 0)
+            # 分母：该分段里真正抓到队伍记录的人数（没队伍的人无法判断用没用）
+            with_team = int(con.sql(f"SELECT count(DISTINCT k.crunid) FROM {rank_t} k "
+                                    f"WHERE k.rank BETWEEN {lo} AND {hi} "
+                                    f"AND k.crunid IN (SELECT crunid FROM {runs_t})").fetchall()[0][0] or 0)
+            denom = with_team
             if denom == 0:
                 continue
             rows = con.sql(f"""
@@ -232,6 +249,7 @@ def compute_db(path, meta):
                     'no': own,
                     'ns': assist,
                     'd': denom,
+                    'dn': nominal,
                     's': [_round(100.0 * (g0 or 0) / tot, 1), _round(100.0 * (s1 or 0) / tot, 1),
                           _round(100.0 * (s2 or 0) / tot, 1), _round(100.0 * (s3 or 0) / tot, 1),
                           _round(100.0 * (s4 or 0) / tot, 1)],
@@ -240,7 +258,7 @@ def compute_db(path, meta):
         if not per_sid:
             continue
         have = sorted({b['b'] for v in per_sid.values() for b in v.values()}, key=lambda b: BR_RANK[b])
-        zero = {b: {'b': b, 'u': 0.0, 'o': 0.0, 'n': 0, 'd': 0, 's': [0.0, 0.0, 0.0, 0.0, 0.0]} for b in have}
+        zero = {b: {'b': b, 'u': 0.0, 'o': 0.0, 'n': 0, 'd': 0, 'dn': 0, 's': [0.0, 0.0, 0.0, 0.0, 0.0]} for b in have}
         qual = [sid for sid, brs in per_sid.items() if max(x['u'] for x in brs.values()) > 20.0]
         if not qual:
             continue
@@ -415,6 +433,38 @@ def download_db(db, dest_dir):
     return dest
 
 
+def unfiltered_name(db):
+    """JP/20260916.db -> JP/20260916_unfiltered_runs.parquet"""
+    return db[:-3] + '_unfiltered_runs.parquet' if db.endswith('.db') else db
+
+
+def ensure_unfiltered(meta, dest_dir, log=print):
+    """下载（缓存）官方完整榜单 parquet；大决战护甲排名要用它。"""
+    rel = meta.get('unfiltered_runs') or unfiltered_name(meta.get('db', ''))
+    if not rel:
+        return None
+    dest = os.path.join(dest_dir, rel.replace('/', '_'))
+    if os.path.exists(dest) and os.path.getsize(dest) > 1000:
+        return dest
+    try:
+        raw, headers = http_get(CDN_BASE + rel)
+        enc = (headers.get('Content-Encoding') or '').lower()
+        if 'br' in enc:
+            import brotli
+            raw = brotli.decompress(raw)
+        elif 'gzip' in enc:
+            import gzip
+            raw = gzip.decompress(raw)
+        os.makedirs(dest_dir, exist_ok=True)
+        with open(dest, 'wb') as f:
+            f.write(raw)
+        log(f'parquet ready: {rel} ({len(raw)} bytes)')
+        return dest
+    except Exception as e:
+        log(f'parquet failed {rel}: {e}')
+        return None
+
+
 def update_site(site_dir, log=print):
     """检查上游，下载并合并新一期（跳过还没结束的期次）。"""
     data_path = os.path.join(site_dir, 'data.js')
@@ -435,7 +485,8 @@ def update_site(site_dir, log=print):
     for m in new:
         log(f'downloading {m["db"]} ...')
         path = download_db(m['db'], cache)
-        raids, stats = compute_db(path, m)
+        unf = ensure_unfiltered(m, cache, log) if str(m.get('type', '')).startswith('Grand') else None
+        raids, stats = compute_db(path, m, unf)
         merge(data, raids, stats)
         added.append({'db': m['db'], 'label': m.get('label'), 'date': m.get('date'),
                       'season': m.get('season'), 'type': m.get('type')})
@@ -465,7 +516,8 @@ def rebuild_from_dir(dbs_dir, site_dir, log=print):
             log(f'skip live: {key}')
             continue
         try:
-            raids, stats = compute_db(os.path.join(dbs_dir, fn), m)
+            unf = ensure_unfiltered(m, dbs_dir, log) if str(m.get('type', '')).startswith('Grand') else None
+            raids, stats = compute_db(os.path.join(dbs_dir, fn), m, unf)
             merge(data, raids, stats)
             log(f'{key}: {len(raids)} blocks')
         except Exception as e:

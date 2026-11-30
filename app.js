@@ -289,7 +289,8 @@
       const legend = STAR_NAMES.map((n, j) => `<div><em>${n}</em><span>${zero ? '—' : (b.s[j] ? b.s[j].toFixed(1) + '%' : '0%')}</span></div>`).join('');
       const foot = zero ? '该分段没有出场记录'
         : (b.no != null
-          ? `自出 ${b.no.toLocaleString()} · 借取 ${b.ns.toLocaleString()} / ${b.d.toLocaleString()} 名玩家`
+          ? `自出 ${b.no.toLocaleString()} · 借取 ${b.ns.toLocaleString()} / ${b.d.toLocaleString()} 名有队伍记录者`
+            + (b.dn && b.dn > b.d ? `（分段共 ${b.dn.toLocaleString()} 人）` : '')
           : `使用玩家 ${b.n.toLocaleString()} / ${b.d.toLocaleString()}`);
       cards += `<article class="card a${i}">
         <div class="card-head">
@@ -341,11 +342,10 @@
         </div>`).join('')}
       </div>
       <div class="detail-note">
-        总使用率 =（自出人次 + 借取人次）÷ 该分段玩家总数；同一名玩家既自出过、又借过这名学生会被算两次，所以可以超过 100%。
-        自出率 = 自出人次 ÷ 该分段玩家总数；两者相减就是借取率。
-        未开专 = 3★ / 4★ / 5★ 未解锁专武；S1~S4 = 5★ 且专武等级 1~4。
-        大决战三个护甲彼此完全独立，各自一套榜、各自一套数据，互不影响；总力战按该期排名。
-        阵容取该分段榜上最高名次玩家的实际队伍。数据：Plana Stats。
+        总使用率 =（自出人次 + 借取人次）÷ 该分段「有队伍记录」的玩家数（没抓到队伍的人不计入分母）。同一名玩家既自出过、又借过这名学生会被算两次，所以可以超过 100%。
+        自出率 = 自出人次 ÷ 同一分母；两者相减就是借取率。
+        大决战三个护甲彼此完全独立：排名用官方完整榜单按「该护甲分数」单独排，三甲互不影响。
+        未开专 = 3★ / 4★ / 5★ 未解锁专武；S1~S4 = 5★ 且专武等级 1~4。数据：Plana Stats。
       </div>
     </div>`;
   }
