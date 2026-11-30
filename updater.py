@@ -233,10 +233,11 @@ def compute_db(path, meta, unf_path=None):
                 GROUP BY 1
             """).fetchall()
             for sid, users, own_users, assist_users, g0, s1, s2, s3, s4 in rows:
+                uniq = int(users or 0)          # 去重后的使用人数
                 own = int(own_users or 0)
                 assist = int(assist_users or 0)
                 users = own + assist           # 自出 + 借取 各算一次，可能超过分母
-                if users == 0:
+                if users == 0 or uniq == 0:
                     continue
                 tot = (g0 or 0) + (s1 or 0) + (s2 or 0) + (s3 or 0) + (s4 or 0)
                 if not tot:
@@ -244,8 +245,10 @@ def compute_db(path, meta, unf_path=None):
                 per_sid.setdefault(int(sid), {})[label] = {
                     'b': label,
                     'u': _round(100.0 * users / denom, 2),      # (自出 + 借取) / 玩家数
-                    'o': _round(100.0 * own / denom, 1),        # 自出 / 玩家数
+                    'o': _round(100.0 * own / denom, 1),        # 分段内自出率 = 自出 / 玩家数
+                    'p': _round(100.0 * own / uniq, 1),         # 自出占比 = 自出人数 / 使用人数
                     'n': users,
+                    'nu': uniq,
                     'no': own,
                     'ns': assist,
                     'd': denom,
@@ -258,8 +261,17 @@ def compute_db(path, meta, unf_path=None):
         if not per_sid:
             continue
         have = sorted({b['b'] for v in per_sid.values() for b in v.values()}, key=lambda b: BR_RANK[b])
-        zero = {b: {'b': b, 'u': 0.0, 'o': 0.0, 'n': 0, 'd': 0, 'dn': 0, 's': [0.0, 0.0, 0.0, 0.0, 0.0]} for b in have}
-        qual = [sid for sid, brs in per_sid.items() if max(x['u'] for x in brs.values()) > 20.0]
+        zero = {b: {'b': b, 'u': 0.0, 'o': 0.0, 'p': 0.0, 'n': 0, 'nu': 0, 'd': 0, 'dn': 0,
+                    's': [0.0, 0.0, 0.0, 0.0, 0.0]} for b in have}
+        qual = []
+        for sid, brs in per_sid.items():
+            mx = max(x['u'] for x in brs.values())
+            b100 = brs.get('1-100名')
+            if mx > 20.0:
+                qual.append((sid, 'full'))
+            elif b100 and b100['n'] > 0:
+                # 1-100 名不受 20% 门槛限制：只要有人在百名内用过就收录（只展示这一段）
+                qual.append((sid, 'only100'))
         if not qual:
             continue
 
@@ -268,17 +280,21 @@ def compute_db(path, meta, unf_path=None):
                       'start': meta.get('start_at') or '', 'terrain': terrain_cn(meta.get('terrain')),
                       'armor': armor, 'title': title, 'sub': sub}
 
-        cond = _conditions(con, runs_t, stud_t, rank_t, qual)
+        qual_sids = [s for s, _ in qual]
+        cond = _conditions(con, runs_t, stud_t, rank_t, qual_sids)
         need = set()
-        for sid in qual:
+        for sid in qual_sids:
             for kind2 in ('a', 'w'):
                 hit = cond[kind2].get(sid)
                 if hit:
                     need.add(hit[1])
         teams = _run_teams(con, runs_t, stud_t, armor, need)
 
-        for sid in qual:
-            full = [per_sid[sid].get(b, zero[b]) for b in have]
+        for sid, mode in qual:
+            if mode == 'full':
+                full = [per_sid[sid].get(b, zero[b]) for b in have]
+            else:
+                full = [per_sid[sid]['1-100名']]
             out = {'k': key, 'br': full}
             e = {}
             for kind2 in ('a', 'w'):

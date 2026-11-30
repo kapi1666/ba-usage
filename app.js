@@ -3,7 +3,7 @@
   'use strict';
 
   const state = {
-    data: null, q: '', sid: null, raidKey: null, onlyOne: false,
+    data: null, q: '', sid: null, raidKey: null, onlyOne: false, lowUse: false,
     server: false, counts: new Map(), studentIndex: new Map(),
   };
 
@@ -148,12 +148,15 @@
 
   /* ---------- raids ---------- */
   function visibleRaids(sid) {
-    const list = state.data.stats[String(sid)] || [];
-    if (!state.onlyOne) return list;          // 默认：任一分段达标都列出来
-    return list.filter((e) => {               // 仅看一档：只看 1-20000 名
-      const b = e.br.find((x) => x.b === '1-20000名');
-      return b && b.u > 20;
-    });
+    let list = state.data.stats[String(sid)] || [];
+    if (!state.lowUse) list = list.filter((e) => e.br.some((b) => b.u > 20));
+    if (state.onlyOne) {
+      list = list.filter((e) => {
+        const b = e.br.find((x) => x.b === '1-20000名');
+        return b && b.u > 20;
+      });
+    }
+    return list;
   }
 
   function bestOf(entry) {
@@ -174,7 +177,7 @@
     if (!list.length) {
       box.appendChild(el('div', 'hint', state.onlyOne
         ? '该学生没有「1-20000 名 > 20%」的场次<br>（关掉「仅看一档」可查看其他分段达标的场次）'
-        : '该学生没有任一分段 > 20% 的场次'));
+        : '该学生没有任一分段 > 20% 的场次<br>（点「顶分低使用率展示」可查看百名内零星使用的场次）'));
       return;
     }
     const frag = document.createDocumentFragment();
@@ -192,7 +195,7 @@
       main.innerHTML = `<span class="raid-title"><b>${raid.season}</b> ${escapeHtml(bossCN(raid))}</span>
         <span class="raid-sub">${armor}${escapeHtml(terrainCN(raid.terrain))} · ${fmtDate(raid.date)}</span>`;
       const val = el('span', 'raid-val' + (hit ? '' : ' low'),
-        hit ? pct(b20.u, 1) : `${BR_LABEL[best.b]} ${pct(best.u, 0)}`);
+        hit ? pct(b20.u, 2) : `${BR_LABEL[best.b]} ${pct(best.u, 2)}`);
       if (!hit) val.title = `1-20000 名未达 20%，这是最高分段（${BR_LABEL[best.b]}）的表现`;
       b.append(tag, main, val);
       b.addEventListener('click', () => selectRaid(e.k));
@@ -279,14 +282,15 @@
       raid.armor ? `<span class="chip">${escapeHtml(armorCN(raid.armor))}</span>` : '',
       `<span class="chip">${escapeHtml(terrainCN(raid.terrain))}</span>`,
       `<span class="chip">${fmtDate(raid.date)}</span>`,
-      b20 ? `<span class="chip hl">1-20000 名 ${pct(b20.u, 1)}</span>` : '',
+      b20 ? `<span class="chip hl">1-20000 名 ${pct(b20.u, 2)}</span>` : '',
     ].filter(Boolean).join('');
 
     let cards = '';
     entry.br.forEach((b, i) => {
       const zero = !b.n;
+      const ownShare = (b.p != null) ? b.p : null;
       const bar = zero ? '' : b.s.map((v, j) => (v > 0 ? `<i class="p${j}" style="width:${v}%" title="${STAR_NAMES[j]} ${v}%"></i>` : '')).join('');
-      const legend = STAR_NAMES.map((n, j) => `<div><em>${n}</em><span>${zero ? '—' : (b.s[j] ? b.s[j].toFixed(1) + '%' : '0%')}</span></div>`).join('');
+      const legend = STAR_NAMES.map((n, j) => `<div><em>${n}</em><span>${zero ? '—' : (b.s[j] ? b.s[j].toFixed(2) + '%' : '0.00%')}</span></div>`).join('');
       const foot = zero ? '该分段没有出场记录'
         : (b.no != null
           ? `自出 ${b.no.toLocaleString()} · 借取 ${b.ns.toLocaleString()} / ${b.d.toLocaleString()} 名有队伍记录者`
@@ -299,7 +303,11 @@
         </div>
         <div class="kpis">
           <div class="kpi"><b>${zero ? '—' : pct(b.u)}</b><small>总使用率</small></div>
-          <div class="kpi"><b>${zero ? '—' : pct(b.o, 1)}</b><small>自出率</small></div>
+          <div class="kpi"><b>${zero || ownShare == null ? '—' : pct(ownShare, 2)}</b><small>自出占比</small></div>
+          <div class="kpi wide">
+            <small>分段内自出率</small>
+            <b>${zero ? '—' : pct(b.o, 2)}</b>
+          </div>
         </div>
         <div class="star-title"><span>开专情况</span><span>${zero ? '无样本' : '合计 100%'}</span></div>
         <div class="bar">${bar || '<i style="width:100%;background:#eef2f7"></i>'}</div>
@@ -343,7 +351,7 @@
       </div>
       <div class="detail-note">
         总使用率 =（自出人次 + 借取人次）÷ 该分段「有队伍记录」的玩家数（没抓到队伍的人不计入分母）。同一名玩家既自出过、又借过这名学生会被算两次，所以可以超过 100%。
-        自出率 = 自出人次 ÷ 同一分母；两者相减就是借取率。
+        自出占比 = 自出人数 ÷ 使用该学生的总人数（去重），即"用她的人里有多少是自己出的"；分段内自出率 = 自出人次 ÷ 同一分母。
         大决战三个护甲彼此完全独立：排名用官方完整榜单按「该护甲分数」单独排，三甲互不影响。
         未开专 = 3★ / 4★ / 5★ 未解锁专武；S1~S4 = 5★ 且专武等级 1~4。数据：Plana Stats。
       </div>
@@ -469,6 +477,12 @@
     });
     $('#only-one').addEventListener('change', (ev) => {
       state.onlyOne = ev.target.checked;
+      renderRaids();
+      renderDetail();
+    });
+    $('#low-use').addEventListener('click', () => {
+      state.lowUse = !state.lowUse;
+      $('#low-use').classList.toggle('on', state.lowUse);
       renderRaids();
       renderDetail();
     });
