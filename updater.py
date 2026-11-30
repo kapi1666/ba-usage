@@ -253,9 +253,9 @@ def compute_db(path, meta, unf_path=None):
                     'ns': assist,
                     'd': denom,
                     'dn': nominal,
-                    's': [_round(100.0 * (g0 or 0) / tot, 1), _round(100.0 * (s1 or 0) / tot, 1),
-                          _round(100.0 * (s2 or 0) / tot, 1), _round(100.0 * (s3 or 0) / tot, 1),
-                          _round(100.0 * (s4 or 0) / tot, 1)],
+                    's': [_round(100.0 * (g0 or 0) / tot, 2), _round(100.0 * (s1 or 0) / tot, 2),
+                          _round(100.0 * (s2 or 0) / tot, 2), _round(100.0 * (s3 or 0) / tot, 2),
+                          _round(100.0 * (s4 or 0) / tot, 2)],
                 }
 
         if not per_sid:

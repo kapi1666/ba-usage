@@ -343,7 +343,7 @@
             <b>${zero ? '—' : pct(b.o, 2)}</b>
           </div>
         </div>
-        <div class="star-title"><span>开专情况</span><span>${zero ? '无样本' : '合计 100%'}</span></div>
+        <div class="star-title"><span>开专情况</span><span>${zero ? '无样本' : '合计 ' + b.s.reduce((s2, v) => s2 + (v || 0), 0).toFixed(2) + '%'}</span></div>
         <div class="bar">${bar || '<i style="width:100%;background:#eef2f7"></i>'}</div>
         <div class="legend">${legend}</div>
         <div class="card-foot"><span>${foot}</span></div>
