@@ -3,7 +3,7 @@
   'use strict';
 
   const state = {
-    data: null, q: '', sid: null, raidKey: null, onlyOne: false, lowUse: false,
+    data: null, q: '', sid: null, raidKey: null, onlyOne: false, lowUse: false, sortBy: null,
     server: false, counts: new Map(), studentIndex: new Map(),
   };
 
@@ -25,6 +25,8 @@
   }
   const raidTitle = (raid) => `${raid.type === 'GA' ? '大决战' : '总力战'} ${raid.season} ${bossCN(raid)}`;
   const BR_LABEL = { '1-20000名': '1-20000 名', '1-1000名': '1-1000 名', '1-100名': '1-100 名', 'Lunatic难度': 'Lunatic 难度' };
+  const BR_SHORT = { '1-20000名': '1-20000', '1-1000名': '1-1000', '1-100名': '1-100', 'Lunatic难度': 'Lunatic' };
+  const BR_ORDER = ['1-20000名', 'Lunatic难度', '1-1000名', '1-100名'];
   const BR_NOTE = { '1-20000名': '铂金档 20000 人', '1-1000名': '前 1000 名', '1-100名': '前 100 名', 'Lunatic难度': '仅 Lunatic 通关' };
   const STAR_NAMES = ['未开专', 'S1', 'S2', 'S3', 'S4'];
 
@@ -73,7 +75,7 @@
   function loadData(bust) {
     return new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = 'data.js?t=' + (bust ? Date.now() : '1');
+      s.src = 'data.js?t=' + (bust ? Date.now() : (window.BA_BUILD || '1'));
       s.onload = () => (window.BA_DATA ? resolve(window.BA_DATA) : reject(new Error('data.js 内容异常')));
       s.onerror = () => reject(new Error('无法读取 data.js'));
       document.head.appendChild(s);
@@ -156,6 +158,13 @@
         return b && b.u > 20;
       });
     }
+    if (state.sortBy) {
+      const val = (e) => {
+        const b = e.br.find((x) => x.b === state.sortBy);
+        return b ? b.u : -1;
+      };
+      list = list.slice().sort((x, y) => val(y) - val(x));
+    }
     return list;
   }
 
@@ -181,17 +190,19 @@
       return;
     }
     const frag = document.createDocumentFragment();
-    // 以 1-20000 名为口径，找出「最高使用率」和「最高分段内自出率」
-    const with20 = list.map((e) => e.br.find((x) => x.b === '1-20000名')).filter(Boolean);
-    const maxU = with20.length ? Math.max(...with20.map((b) => b.u)) : -1;
-    const maxO = with20.length ? Math.max(...with20.map((b) => b.o)) : -1;
+    // 以当前口径（默认 1-20000 名）找「最高使用率」和「最高分段内自出率」
+    const keyB = state.sortBy || '1-20000名';
+    const pool = list.map((e) => e.br.find((x) => x.b === keyB)).filter(Boolean);
+    const maxU = pool.length ? Math.max(...pool.map((b) => b.u)) : -1;
+    const maxO = pool.length ? Math.max(...pool.map((b) => b.o)) : -1;
     for (const e of list) {
       const raid = state.data.raids[e.k];
       const b20 = e.br.find((x) => x.b === '1-20000名');
+      const vb = e.br.find((x) => x.b === keyB);
       const best = bestOf(e);
-      const hit = b20 && b20.u > 20;
-      const isMaxU = !!b20 && maxU > 0 && b20.u === maxU;
-      const isMaxO = !!b20 && maxO > 0 && b20.o === maxO;
+      const hit = vb && vb.u > 20;
+      const isMaxU = !!vb && maxU > 0 && vb.u === maxU;
+      const isMaxO = !!vb && maxO > 0 && vb.o === maxO;
       const b = el('button', 'raid' + (e.k === state.raidKey ? ' active' : '') + (isMaxU || isMaxO ? ' best' : ''));
       b.dataset.k = e.k;
 
@@ -200,9 +211,16 @@
       const armor = raid.armor ? `<span style="color:#a4611c">${armorCN(raid.armor)}</span> · ` : '';
       main.innerHTML = `<span class="raid-title"><b>${raid.season}</b> ${escapeHtml(bossCN(raid))}</span>
         <span class="raid-sub">${armor}${escapeHtml(terrainCN(raid.terrain))} · ${fmtDate(raid.date)}</span>`;
-      const val = el('span', 'raid-val' + (hit ? '' : ' low'),
-        hit ? pct(b20.u, 2) : `${BR_LABEL[best.b]} ${pct(best.u, 2)}`);
-      if (!hit) val.title = `1-20000 名未达 20%，这是最高分段（${BR_LABEL[best.b]}）的表现`;
+      const val = el('span', 'raid-val' + (hit ? '' : ' low'));
+      if (state.sortBy && vb) {
+        val.innerHTML = `<em>${BR_SHORT[keyB] || ''}</em>${pct(vb.u, 2)}`;
+        val.title = `${BR_LABEL[keyB]} 使用率`;
+      } else if (hit) {
+        val.textContent = pct(b20.u, 2);
+      } else {
+        val.textContent = `${BR_LABEL[best.b]} ${pct(best.u, 2)}`;
+        val.title = `1-20000 名未达 20%，这是最高分段（${BR_LABEL[best.b]}）的表现`;
+      }
       const right = el('span', 'raid-right');
       right.append(val);
       if (isMaxU || isMaxO) {
@@ -289,8 +307,10 @@
 
     const stu = state.studentIndex.get(Number(sid)) || { name: '#' + sid, id: sid };
     const raid = state.data.raids[entry.k];
-    const b20 = entry.br.find((x) => x.b === '1-20000名');
-    const maxU = Math.max(100, ...entry.br.map((b) => b.u));
+    // 展示顺序固定：1-20000 → Lunatic → 1-1000 → 1-100
+    const brs = entry.br.slice().sort((a, b) => BR_ORDER.indexOf(a.b) - BR_ORDER.indexOf(b.b));
+    const b20 = brs.find((x) => x.b === '1-20000名');
+    const maxU = Math.max(100, ...brs.map((b) => b.u));
     const chips = [
       `<span class="chip">${raid.type === 'GA' ? '大决战' : '总力战'} ${escapeHtml(raid.season)}</span>`,
       raid.armor ? `<span class="chip">${escapeHtml(armorCN(raid.armor))}</span>` : '',
@@ -300,7 +320,7 @@
     ].filter(Boolean).join('');
 
     let cards = '';
-    entry.br.forEach((b, i) => {
+    brs.forEach((b, i) => {
       const zero = !b.n;
       const ownShare = (b.p != null) ? b.p : null;
       const bar = zero ? '' : b.s.map((v, j) => (v > 0 ? `<i class="p${j}" style="width:${v}%" title="${STAR_NAMES[j]} ${v}%"></i>` : '')).join('');
@@ -333,6 +353,20 @@
     const refs = entry.e || {};
     const ra = refs.a, rw = refs.w;
 
+    // 选中排序口径时，统计该学生「该分段 > 20%」的场次平均出场率
+    let statHtml = '';
+    if (state.sortBy) {
+      const list = visibleRaids(state.sid);
+      const vals = list
+        .map((e) => e.br.find((x) => x.b === state.sortBy))
+        .filter((b) => b && b.u > 20);
+      if (vals.length) {
+        const avg = vals.reduce((s, b) => s + b.u, 0) / vals.length;
+        const name = state.sortBy === 'Lunatic难度' ? 'Lunatic' : BR_LABEL[state.sortBy];
+        statHtml = `<div class="dh-stat"><small>${name} · ${vals.length} 场 &gt; 20%</small><b>${pct(avg, 2)}</b></div>`;
+      }
+    }
+
     box.innerHTML = `<div class="detail-body">
       <div class="detail-head">
         ${avatarHtml(stu.id, 'big-avatar', 62)}
@@ -341,6 +375,7 @@
           <div class="dh-raid">${raid.type === 'GA' ? '大决战' : '总力战'} <b>${escapeHtml(bossCN(raid))}</b> · ${escapeHtml(terrainCN(raid.terrain))} · ${fmtDate(raid.date)}</div>
           <div class="chips">${chips}</div>
         </div>
+        ${statHtml}
       </div>
       <div class="cards">${cards}</div>
 
@@ -357,7 +392,7 @@
 
       <div class="compare">
         <div class="compare-head">分段出场率对比（同一场次内）</div>
-        ${entry.br.map((b, i) => `<div class="crow">
+        ${brs.map((b, i) => `<div class="crow">
           <span class="cl">${BR_LABEL[b.b] || b.b}</span>
           <div class="ct"><i class="g${i}" style="width:${Math.max(0, Math.min(100, b.u / maxU * 100))}%"></i></div>
           <span class="cv">${b.n ? b.u.toFixed(2) + '%' : '—'}</span>
@@ -499,6 +534,15 @@
       $('#low-use').classList.toggle('on', state.lowUse);
       renderRaids();
       renderDetail();
+    });
+    document.querySelectorAll('.sort-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.sort;
+        state.sortBy = (state.sortBy === key) ? null : key;
+        document.querySelectorAll('.sort-btn').forEach((b2) => b2.classList.toggle('on', b2.dataset.sort === state.sortBy));
+        renderRaids();
+        renderDetail();
+      });
     });
     $('#refresh-btn').addEventListener('click', refresh);
     document.addEventListener('keydown', (e) => {

@@ -65,7 +65,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def end_headers(self):
-        if self.path.endswith(('.js', '.css', '.html')):
+        p = urlparse(self.path).path.lower()
+        if p.endswith(('.js', '.css', '.html', '.webp', '.png', '/')) or p in ('', '/index.html'):
             self.send_header('Cache-Control', 'no-store, must-revalidate')
         super().end_headers()
 

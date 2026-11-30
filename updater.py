@@ -245,8 +245,8 @@ def compute_db(path, meta, unf_path=None):
                 per_sid.setdefault(int(sid), {})[label] = {
                     'b': label,
                     'u': _round(100.0 * users / denom, 2),      # (自出 + 借取) / 玩家数
-                    'o': _round(100.0 * own / denom, 1),        # 分段内自出率 = 自出 / 玩家数
-                    'p': _round(100.0 * own / uniq, 1),         # 自出占比 = 自出人数 / 使用人数
+                    'o': _round(100.0 * own / denom, 2),        # 分段内自出率 = 自出 / 玩家数
+                    'p': _round(100.0 * own / uniq, 2),         # 自出占比 = 自出人数 / 使用人数
                     'n': users,
                     'nu': uniq,
                     'no': own,
@@ -376,6 +376,28 @@ def dump_data(data, path):
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
         f.write(';\n')
     os.replace(tmp, path)
+    bump_build(os.path.dirname(os.path.abspath(path)), data)
+
+
+def bump_build(site_dir, data):
+    """把这次生成的版本号写进 index.html，让浏览器不会拿旧的 data.js/app.js。"""
+    idx = os.path.join(site_dir, 'index.html')
+    stamp = str(((data or {}).get('meta') or {}).get('generatedAt') or '')
+    stamp = re.sub(r'[^0-9]', '', stamp)[:12]
+    if not stamp or not os.path.exists(idx):
+        return
+    try:
+        with open(idx, encoding='utf-8') as f:
+            html = f.read()
+        m = re.search(r"window\.BA_BUILD='([^']*)'", html)
+        old = m.group(1) if m else None
+        if old is not None:
+            html = html.replace(f"window.BA_BUILD='{old}'", f"window.BA_BUILD='{stamp}'")
+            html = html.replace(f'?v={old}', f'?v={stamp}')
+        with open(idx, 'w', encoding='utf-8') as f:
+            f.write(html)
+    except Exception:
+        pass
 
 
 def resort(data, sid):
