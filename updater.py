@@ -173,6 +173,9 @@ def compute_db(path, meta, unf_path=None):
     rank_tables = {}
     if not is_ta and unf_path:
         con.sql(f"CREATE OR REPLACE TEMP TABLE unf AS SELECT * FROM read_parquet('{unf_path}')")
+        # 三甲总分排名（榜单里的 rank 列就是总分名次），大决战的 1-20000 档用它
+        con.sql("CREATE OR REPLACE TEMP TABLE rk_total AS SELECT crunid, rank FROM unf WHERE rank IS NOT NULL AND rank > 0")
+        rank_tables['rk_total'] = 'rk_total'
     for t in pairs:
         armor = t[2]
         if not armor:
@@ -210,9 +213,14 @@ def compute_db(path, meta, unf_path=None):
 
         per_sid = {}
         for label, lo, hi in ranges:
-            nominal = int(con.sql(f"SELECT count(*) FROM {rank_t} WHERE rank BETWEEN {lo} AND {hi}").fetchall()[0][0] or 0)
+            # 大决战的 1-20000 档改用「三甲总分前 20000 名」取样；
+            # 1-1000 / 1-100 仍然是「该护甲自己的前 1000 / 100 名」。
+            src = rank_t
+            if (not is_ta) and label == '1-20000名' and 'rk_total' in rank_tables:
+                src = 'rk_total'
+            nominal = int(con.sql(f"SELECT count(*) FROM {src} WHERE rank BETWEEN {lo} AND {hi}").fetchall()[0][0] or 0)
             # 分母：该分段里真正抓到队伍记录的人数（没队伍的人无法判断用没用）
-            with_team = int(con.sql(f"SELECT count(DISTINCT k.crunid) FROM {rank_t} k "
+            with_team = int(con.sql(f"SELECT count(DISTINCT k.crunid) FROM {src} k "
                                     f"WHERE k.rank BETWEEN {lo} AND {hi} "
                                     f"AND k.crunid IN (SELECT crunid FROM {runs_t})").fetchall()[0][0] or 0)
             denom = with_team
@@ -228,7 +236,7 @@ def compute_db(path, meta, unf_path=None):
                        sum(CASE WHEN s.build='UE40' THEN 1 ELSE 0 END) AS s2,
                        sum(CASE WHEN s.build='UE50' THEN 1 ELSE 0 END) AS s3,
                        sum(CASE WHEN s.build='UE60' THEN 1 ELSE 0 END) AS s4
-                FROM {stud_t} s JOIN {runs_t} r USING(runid) JOIN {rank_t} k USING(crunid)
+                FROM {stud_t} s JOIN {runs_t} r USING(runid) JOIN {src} k USING(crunid)
                 WHERE k.rank BETWEEN {lo} AND {hi}
                 GROUP BY 1
             """).fetchall()
@@ -291,10 +299,8 @@ def compute_db(path, meta, unf_path=None):
         teams = _run_teams(con, runs_t, stud_t, armor, need)
 
         for sid, mode in qual:
-            if mode == 'full':
-                full = [per_sid[sid].get(b, zero[b]) for b in have]
-            else:
-                full = [per_sid[sid]['1-100名']]
+            # 无论是因为某分段 > 20% 还是仅在百名内出现，都存全部段落的数据
+            full = [per_sid[sid].get(b, zero[b]) for b in have]
             out = {'k': key, 'br': full}
             e = {}
             for kind2 in ('a', 'w'):

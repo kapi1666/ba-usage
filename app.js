@@ -23,11 +23,13 @@
     const suf = label.includes(': ') ? label.split(': ').slice(1).join(': ') : label;
     return I18N.boss[suf] || suf || label;
   }
-  const raidTitle = (raid) => `${raid.type === 'GA' ? '大决战' : '总力战'} ${raid.season} ${bossCN(raid)}`;
+  // 大决战的 S 编号显示成 G，和总力战区分开
+  const seasonOf = (r) => (r && r.type === 'GA' && /^S\d+$/.test(r.season) ? 'G' + r.season.slice(1) : (r ? r.season : ''));
+  const raidTitle = (raid) => `${raid.type === 'GA' ? '大决战' : '总力战'} ${seasonOf(raid)} ${bossCN(raid)}`;
   const BR_LABEL = { '1-20000名': '1-20000 名', '1-1000名': '1-1000 名', '1-100名': '1-100 名', 'Lunatic难度': 'Lunatic 难度' };
   const BR_SHORT = { '1-20000名': '1-20000', '1-1000名': '1-1000', '1-100名': '1-100', 'Lunatic难度': 'Lunatic' };
   const BR_ORDER = ['1-20000名', 'Lunatic难度', '1-1000名', '1-100名'];
-  const BR_NOTE = { '1-20000名': '铂金档 20000 人', '1-1000名': '前 1000 名', '1-100名': '前 100 名', 'Lunatic难度': '仅 Lunatic 通关' };
+  const BR_NOTE = { '1-20000名': '总分前 20000 名', '1-1000名': '前 1000 名', '1-100名': '前 100 名', 'Lunatic难度': '仅 Lunatic 通关' };
   const STAR_NAMES = ['未开专', 'S1', 'S2', 'S3', 'S4'];
 
   const fmtDate = (d) => { d = String(d); return d.length === 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : d; };
@@ -209,13 +211,13 @@
       const tag = el('span', 'tag' + (raid.type === 'GA' ? ' ga' : ''), raid.type === 'GA' ? '大决战' : '总力战');
       const main = el('span', 'raid-main');
       const armor = raid.armor ? `<span style="color:#a4611c">${armorCN(raid.armor)}</span> · ` : '';
-      main.innerHTML = `<span class="raid-title"><b>${raid.season}</b> ${escapeHtml(bossCN(raid))}</span>
+      main.innerHTML = `<span class="raid-title"><b>${seasonOf(raid)}</b> ${escapeHtml(bossCN(raid))}</span>
         <span class="raid-sub">${armor}${escapeHtml(terrainCN(raid.terrain))} · ${fmtDate(raid.date)}</span>`;
       const val = el('span', 'raid-val' + (hit ? '' : ' low'));
       if (state.sortBy && vb) {
         val.innerHTML = `<em>${BR_SHORT[keyB] || ''}</em>${pct(vb.u, 2)}`;
         val.title = `${BR_LABEL[keyB]} 使用率`;
-      } else if (hit) {
+      } else if (b20 && b20.u > 0) {
         val.textContent = pct(b20.u, 2);
       } else {
         val.textContent = `${BR_LABEL[best.b]} ${pct(best.u, 2)}`;
@@ -312,7 +314,7 @@
     const b20 = brs.find((x) => x.b === '1-20000名');
     const maxU = Math.max(100, ...brs.map((b) => b.u));
     const chips = [
-      `<span class="chip">${raid.type === 'GA' ? '大决战' : '总力战'} ${escapeHtml(raid.season)}</span>`,
+      `<span class="chip">${raid.type === 'GA' ? '大决战' : '总力战'} ${escapeHtml(seasonOf(raid))}</span>`,
       raid.armor ? `<span class="chip">${escapeHtml(armorCN(raid.armor))}</span>` : '',
       `<span class="chip">${escapeHtml(terrainCN(raid.terrain))}</span>`,
       `<span class="chip">${fmtDate(raid.date)}</span>`,
@@ -401,7 +403,7 @@
       <div class="detail-note">
         总使用率 =（自出人次 + 借取人次）÷ 该分段「有队伍记录」的玩家数（没抓到队伍的人不计入分母）。同一名玩家既自出过、又借过这名学生会被算两次，所以可以超过 100%。
         自出占比 = 自出人数 ÷ 使用该学生的总人数（去重），即"用她的人里有多少是自己出的"；分段内自出率 = 自出人次 ÷ 同一分母。
-        大决战三个护甲彼此完全独立：排名用官方完整榜单按「该护甲分数」单独排，三甲互不影响。
+        大决战三个护甲彼此完全独立。1-20000 名这一档取的是「三甲总分前 20000 名」的玩家、再看其中各甲的队伍；1-1000 / 1-100 仍然是「该护甲自己的前 1000 / 100 名」。
         未开专 = 3★ / 4★ / 5★ 未解锁专武；S1~S4 = 5★ 且专武等级 1~4。数据：Plana Stats。
       </div>
     </div>`;
