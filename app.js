@@ -181,12 +181,18 @@
       return;
     }
     const frag = document.createDocumentFragment();
+    // 以 1-20000 名为口径，找出「最高使用率」和「最高分段内自出率」
+    const with20 = list.map((e) => e.br.find((x) => x.b === '1-20000名')).filter(Boolean);
+    const maxU = with20.length ? Math.max(...with20.map((b) => b.u)) : -1;
+    const maxO = with20.length ? Math.max(...with20.map((b) => b.o)) : -1;
     for (const e of list) {
       const raid = state.data.raids[e.k];
       const b20 = e.br.find((x) => x.b === '1-20000名');
       const best = bestOf(e);
       const hit = b20 && b20.u > 20;
-      const b = el('button', 'raid' + (e.k === state.raidKey ? ' active' : ''));
+      const isMaxU = !!b20 && maxU > 0 && b20.u === maxU;
+      const isMaxO = !!b20 && maxO > 0 && b20.o === maxO;
+      const b = el('button', 'raid' + (e.k === state.raidKey ? ' active' : '') + (isMaxU || isMaxO ? ' best' : ''));
       b.dataset.k = e.k;
 
       const tag = el('span', 'tag' + (raid.type === 'GA' ? ' ga' : ''), raid.type === 'GA' ? '大决战' : '总力战');
@@ -197,7 +203,15 @@
       const val = el('span', 'raid-val' + (hit ? '' : ' low'),
         hit ? pct(b20.u, 2) : `${BR_LABEL[best.b]} ${pct(best.u, 2)}`);
       if (!hit) val.title = `1-20000 名未达 20%，这是最高分段（${BR_LABEL[best.b]}）的表现`;
-      b.append(tag, main, val);
+      const right = el('span', 'raid-right');
+      right.append(val);
+      if (isMaxU || isMaxO) {
+        const chips = el('span', 'best-chips');
+        if (isMaxU) chips.append(el('i', 'best-chip', '最高使用率'));
+        if (isMaxO) chips.append(el('i', 'best-chip own', '最高自出率'));
+        right.append(chips);
+      }
+      b.append(tag, main, right);
       b.addEventListener('click', () => selectRaid(e.k));
       frag.appendChild(b);
     }
